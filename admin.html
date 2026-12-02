@@ -1,31 +1,8 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111d"><title>لوحة الإدارة | Smart Control</title><link rel="stylesheet" href="style.css"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet"></head>
-<body class="admin-page">
-<header class="site-header"><div class="container nav"><a class="brand" href="index.html"><span class="brand-mark">SC</span><span>سمارت كنترول<small>SMART CONTROL</small></span></a><a class="btn btn-small" href="index.html">عرض الموقع</a></div></header>
-<main class="container admin-main">
-  <section id="loginPanel" class="admin-panel login-panel"><span class="eyebrow">SMART CONTROL / SECURE AREA</span><h1>تسجيل دخول المدير</h1><p class="muted">استخدم حساب المدير الذي أنشأته في Firebase Authentication.</p>
-    <form id="loginForm"><label>البريد الإلكتروني<input id="loginEmail" type="email" autocomplete="username" required></label><label>كلمة المرور<input id="loginPassword" type="password" autocomplete="current-password" required></label><button class="btn" type="submit">تسجيل الدخول</button><p id="loginStatus" class="form-note"></p></form>
-  </section>
-  <section id="dashboard" class="hidden">
-    <div class="admin-heading"><div><span class="eyebrow">CONTROL CENTER</span><h1>لوحة إدارة الموقع</h1><p class="muted">إدارة المنتجات ومراجعة طلبات العملاء.</p></div><button class="btn btn-outline" id="logoutBtn">تسجيل الخروج</button></div>
-    <div class="admin-stats"><div><small>المنتجات</small><b id="productCount">0</b></div><div><small>طلبات العملاء</small><b id="inquiryCount">0</b></div></div>
-    <div class="admin-panel">
-      <h2 id="productFormTitle">إضافة منتج جديد</h2>
-      <form id="productForm" class="admin-form">
-        <input type="hidden" id="editProductId">
-        <label>اسم المنتج<input id="productName" maxlength="120" required></label>
-        <label>التصنيف<input id="productCategory" maxlength="80" placeholder="مثال: لوحات التحكم"></label>
-        <label>رابط الصورة<input id="productImage" type="url" placeholder="https://... أو products/panel-1.webp" required></label>
-        <label class="wide">وصف المنتج<textarea id="productDescription" rows="3" maxlength="1000"></textarea></label>
-        <label>السعر (اختياري)<input id="productPrice" maxlength="80" placeholder="السعر عند التواصل"></label>
-        <div class="wide form-buttons"><button class="btn" type="submit" id="saveProduct">حفظ المنتج</button><button class="btn btn-outline" type="button" id="cancelEdit">إلغاء</button></div>
-        <p id="productStatus" class="form-note wide"></p>
-      </form>
-    </div>
-    <div class="admin-panel"><h2>المنتجات الحالية</h2><div id="adminProducts" class="admin-list">جاري التحميل...</div></div>
-    <div class="admin-panel"><h2>طلبات العملاء</h2><div id="adminInquiries" class="admin-list">جاري التحميل...</div></div>
-  </section>
-</main>
-<script type="module" src="app.js"></script>
-</body></html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>إدارة سمارت كنترول</title><link rel="stylesheet" href="style.css"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet"></head><body>
+<header class="header"><div class="container nav"><a class="brand" href="index.html"><span class="brand-icon">SC</span><span class="brand-name">سمارت كنترول<small>SMART CONTROL</small></span></a><a class="header-cta" href="index.html">عرض الموقع ↗</a></div></header>
+<main class="admin container">
+<section id="loginPanel" class="admin-box login"><div class="section-kicker">SMART CONTROL / ADMIN</div><h1>دخول لوحة الإدارة</h1><p>سجل الدخول بحساب المدير الذي أنشأته في Firebase.</p><form id="loginForm"><label>البريد الإلكتروني<input id="loginEmail" type="email" required></label><label>كلمة المرور<input id="loginPassword" type="password" required></label><button class="btn-primary">تسجيل الدخول ←</button><p id="loginStatus" class="form-note"></p></form></section>
+<section id="dashboard" class="hidden"><div class="admin-title"><div><div class="section-kicker">CONTROL PANEL</div><h1>إدارة الموقع</h1></div><button id="logoutBtn" class="btn-primary">تسجيل الخروج</button></div>
+<div class="admin-counts"><div><small>عدد المنتجات</small><b id="productCount">0</b></div><div><small>استفسارات العملاء</small><b id="inquiryCount">0</b></div></div>
+<div class="admin-box"><h2 id="productFormTitle">إضافة منتج جديد</h2><form id="productForm" class="admin-form"><input id="editProductId" type="hidden"><label>اسم المنتج<input id="productName" required maxlength="120"></label><label>التصنيف<input id="productCategory" maxlength="80"></label><label class="wide">رابط الصورة<input id="productImage" required placeholder="products/panel-1.webp"></label><label class="wide">الوصف<textarea id="productDescription" rows="3"></textarea></label><div class="wide"><button class="btn-primary">حفظ المنتج</button> <button type="button" id="cancelEdit" class="btn-plain">إلغاء</button></div><p id="productStatus" class="form-note wide"></p></form></div>
+<div class="admin-box"><h2>المنتجات</h2><div id="adminProducts" class="admin-list">جارٍ التحميل...</div></div><div class="admin-box"><h2>استفسارات العملاء</h2><div id="adminInquiries" class="admin-list">جارٍ التحميل...</div></div></section></main><script type="module" src="app.js"></script></body></html>
