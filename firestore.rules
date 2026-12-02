@@ -1,1 +1,37 @@
-rules_version = '2';service cloud.firestore {match /databases/{database}/documents {function isAdmin(){return request.auth != null && request.auth.uid == "PASTE_ADMIN_USER_UID_HERE";}match /products/{id}{allow read: if true;allow create,update,delete: if isAdmin();}}}
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // استبدل القيمة التالية بـ User UID الخاص بحساب المدير من Firebase Authentication.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid == "PASTE_ADMIN_USER_UID_HERE";
+    }
+
+    match /products/{productId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /inquiries/{inquiryId} {
+      // يسمح للزائر بإرسال طلب جديد فقط، ولا يسمح له بقراءة الطلبات.
+      allow create: if
+        request.resource.data.keys().hasOnly([
+          "name", "phone", "email", "message", "status", "createdAt"
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() > 0
+        && request.resource.data.phone.size() <= 30
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 150
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 2000
+        && request.resource.data.status == "new";
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}
