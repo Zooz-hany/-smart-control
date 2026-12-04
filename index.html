@@ -4,471 +4,288 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Control | سمارت كنترول للوحات التحكم والأتمتة الصناعية</title>
+    <meta name="description" content="سمارت كنترول - تصميم وتجميع لوحات الكنترول ATS, MCC, Power Factor وبرمجة PLC & SCADA بإدارة م. هاني. +250 لوحة منفذة.">
+    <meta property="og:title" content="Smart Control | سمارت كنترول">
+    <meta property="og:description" content="لوحات كنترول - PLC - ATS - إنفرترات - بأعلى معايير الأمان">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         body { font-family: 'Cairo', sans-serif; background-color: #0b1120; color: #f8fafc; }
-        .grid-bg {
-            background-image: radial-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px);
-            background-size: 28px 28px;
-        }
-        .glass-card {
-            background: rgba(15, 23, 42, 0.75);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(56, 189, 248, 0.15);
-        }
-        .glow-btn:hover { box-shadow: 0 0 25px rgba(14, 165, 233, 0.5); }
+        .grid-bg { background-image: radial-gradient(rgba(56,189,248,0.12) 1px, transparent 1px); background-size: 28px 28px; }
+        .glass-card { background: rgba(15,23,42,0.75); backdrop-filter: blur(12px); border: 1px solid rgba(56,189,248,0.15); }
+        .glow-btn:hover { box-shadow: 0 0 25px rgba(14,165,233,0.5); }
+        input, select, textarea { color-scheme: dark; }
     </style>
 </head>
 <body class="grid-bg overflow-x-hidden">
 
-    <!-- Navbar -->
-    <nav class="fixed w-full z-50 glass-card border-b border-sky-500/20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center text-white text-xl font-black shadow-lg shadow-sky-500/30">
-                        <i class="fa-solid fa-bolt"></i>
-                    </div>
-                    <div>
-                        <h1 class="text-xl font-black tracking-wide text-white leading-none">SMART CONTROL</h1>
-                        <span class="text-xs text-sky-400 font-bold">سمارت كنترول • م. هاني</span>
-                    </div>
-                </div>
-
-                <div class="hidden md:flex items-center gap-8 text-sm font-bold text-slate-300">
-                    <a href="#home" class="hover:text-sky-400 transition">الرئيسية</a>
-                    <a href="#services" class="hover:text-sky-400 transition">الخدمات الهندسية</a>
-                    <a href="#products" class="hover:text-sky-400 transition">المنتجات واللوحات</a>
-                    <a href="#custom-panel" class="hover:text-sky-400 transition">صمم لوحتك</a>
-                    <a href="#projects" class="hover:text-sky-400 transition">سابقة الأعمال</a>
-                </div>
-
-                <div class="flex items-center gap-3">
-                    <a id="nav-whatsapp" href="https://wa.me/201023564430" target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition shadow-lg shadow-emerald-600/20">
-                        <i class="fa-brands fa-whatsapp text-lg"></i>
-                        <span class="hidden sm:inline">تواصل واتساب</span>
-                    </a>
-                    <a href="admin.html" title="لوحة التحكم" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-center text-slate-400 hover:text-sky-400 transition">
-                        <i class="fa-solid fa-gear"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="pt-32 pb-20 px-4 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
-            <div class="space-y-6">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs font-bold">
-                    <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
-                    بإدارة المهندس هاني • حلول الكهرباء الصناعية والأتمتة
-                </div>
-                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight text-white">
-                    نبتكر وننفذ <span class="text-transparent bg-clip-text bg-gradient-to-l from-sky-400 to-amber-400">لوحات الكنترول</span> وأنظمة الـ PLC بأعلى معايير الأمان
-                </h2>
-                <p class="text-slate-400 text-lg leading-relaxed">
-                    شركة <strong>سمارت كنترول (Smart Control)</strong> متخصصة في تصميم وتجميع لوحات التحكم الآلي (ATS, MCC, Power Factor)، برمجة أنظمة PLC & SCADA، وتوريد مكونات الكنترول الأصلية للمصانع وخطوط الإنتاج.
-                </p>
-                <div class="flex flex-wrap gap-4 pt-2">
-                    <a href="#custom-panel" class="glow-btn bg-sky-500 hover:bg-sky-400 text-slate-950 font-black px-7 py-4 rounded-xl transition flex items-center gap-2">
-                        <i class="fa-solid fa-sliders"></i>
-                        اطلب لوحة بمواصفات خاصة
-                    </a>
-                    <a href="#products" class="bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-white font-bold px-7 py-4 rounded-xl transition flex items-center gap-2">
-                        <i class="fa-solid fa-boxes-stacked text-sky-400"></i>
-                        تصفح الكتالوج والأسعار
-                    </a>
-                </div>
-
-                <!-- Stats -->
-                <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800">
-                    <div>
-                        <div class="text-2xl sm:text-3xl font-black text-sky-400">+250</div>
-                        <div class="text-xs text-slate-400 font-semibold">لوحة كنترول منفذة</div>
-                    </div>
-                    <div>
-                        <div class="text-2xl sm:text-3xl font-black text-amber-400">+65</div>
-                        <div class="text-xs text-slate-400 font-semibold">مصنع وخط إنتاج</div>
-                    </div>
-                    <div>
-                        <div class="text-2xl sm:text-3xl font-black text-emerald-400">24/7</div>
-                        <div class="text-xs text-slate-400 font-semibold">دعم فني وصيانة</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Visual Tech Card -->
-            <div class="relative">
-                <div class="absolute -inset-1 bg-gradient-to-r from-sky-500 to-amber-500 rounded-3xl blur opacity-20"></div>
-                <div class="relative glass-card rounded-3xl p-6 sm:p-8 space-y-6">
-                    <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-                        <div class="flex items-center gap-2">
-                            <span class="w-3 h-3 rounded-full bg-red-500"></span>
-                            <span class="w-3 h-3 rounded-full bg-amber-500"></span>
-                            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-                        </div>
-                        <span class="text-xs font-mono text-sky-400">PLC_SYSTEM_STATUS: ONLINE</span>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="bg-slate-900/90 p-4 rounded-2xl border border-slate-800">
-                            <i class="fa-solid fa-microchip text-2xl text-sky-400 mb-2"></i>
-                            <h3 class="font-bold text-white text-sm">برمجة PLC & HMI</h3>
-                            <p class="text-xs text-slate-400 mt-1">Siemens, Delta, Mitsubishi, LS, Schneider</p>
-                        </div>
-                        <div class="bg-slate-900/90 p-4 rounded-2xl border border-slate-800">
-                            <i class="fa-solid fa-server text-2xl text-amber-400 mb-2"></i>
-                            <h3 class="font-bold text-white text-sm">لوحات ATS & MCC</h3>
-                            <p class="text-xs text-slate-400 mt-1">تجميع احترافي ببارات نحاس معزولة</p>
-                        </div>
-                        <div class="bg-slate-900/90 p-4 rounded-2xl border border-slate-800">
-                            <i class="fa-solid fa-gauge-high text-2xl text-emerald-400 mb-2"></i>
-                            <h3 class="font-bold text-white text-sm">تحسين معامل القدرة</h3>
-                            <p class="text-xs text-slate-400 mt-1">لوحات مكثفات لتوفير فاتورة الكهرباء</p>
-                        </div>
-                        <div class="bg-slate-900/90 p-4 rounded-2xl border border-slate-800">
-                            <i class="fa-solid fa-screwdriver-wrench text-2xl text-purple-400 mb-2"></i>
-                            <h3 class="font-bold text-white text-sm">إنفرترات وحساسات</h3>
-                            <p class="text-xs text-slate-400 mt-1">توريد وبرمجة VFDs & Servo Motors</p>
-                        </div>
-                    </div>
-
-                    <div class="bg-sky-500/10 border border-sky-500/20 rounded-2xl p-4 flex items-center justify-between">
-                        <div>
-                            <div class="text-xs text-sky-400 font-bold">استشارة هندسية مباشرة</div>
-                            <div class="text-sm font-bold text-white mt-0.5">م. هاني — <span id="hero-phone" dir="ltr">01023564430</span></div>
-                        </div>
-                        <a id="hero-call" href="tel:01023564430" class="bg-sky-500 text-slate-950 font-black px-4 py-2 rounded-xl text-xs hover:bg-sky-400 transition">
-                            اتصل الآن
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Services Section -->
-    <section id="services" class="py-20 px-4 bg-slate-900/40 border-y border-slate-800/80">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center max-w-2xl mx-auto mb-14">
-                <span class="text-sky-400 font-bold text-sm">ماذا نقدم في سمارت كنترول؟</span>
-                <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">خدمات هندسية متكاملة للمصانع والشركات</h2>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-6">
-                <div class="glass-card p-6 rounded-2xl hover:border-sky-500/50 transition">
-                    <div class="w-12 h-12 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center text-2xl mb-4">
-                        <i class="fa-solid fa-diagram-project"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-2">تصميم وتجميع لوحات الكنترول</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">تنفيذ لوحات التوزيع الرئيسية (MDB)، لوحات النقل الأوتوماتيكي (ATS)، لوحات تشغيل الطلمبات، ولوحات التحكم في خطوط الإنتاج بمخططات هندسية معتمدة.</p>
-                </div>
-
-                <div class="glass-card p-6 rounded-2xl hover:border-amber-500/50 transition">
-                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-2xl mb-4">
-                        <i class="fa-solid fa-laptop-code"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-2">برمجة PLC & شاشات HMI</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">كتابة وتعديل برامج الـ PLC، تصميم واجهات التحكم HMI وربط أنظمة SCADA لمراقبة خطوط الإنتاج عن بُعد وتقليل الأعطال.</p>
-                </div>
-
-                <div class="glass-card p-6 rounded-2xl hover:border-emerald-500/50 transition">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-2xl mb-4">
-                        <i class="fa-solid fa-bolt-lightning"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-2">توريد مكونات الكهرباء الصناعية</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">توفير جميع مستلزمات الكنترول الأصلية (قواطع، كونتاكتورات، أوفرلود، إنفرترات، حساسات، باور سبلاي) بضمان وأسعار تنافسية.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Products Catalog -->
-    <section id="products" class="py-20 px-4">
-        <div class="max-w-7xl mx-auto">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-                <div>
-                    <span class="text-amber-400 font-bold text-sm">المتجر والكتالوج</span>
-                    <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">لوحات الكنترول ومكونات الأتمتة</h2>
-                </div>
-                <div class="flex flex-wrap gap-2" id="category-filters">
-                    <button onclick="filterProducts('all', this)" class="filter-btn bg-sky-500 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs transition">الكل</button>
-                    <button onclick="filterProducts('panels', this)" class="filter-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold px-4 py-2 rounded-xl text-xs transition">لوحات كنترول</button>
-                    <button onclick="filterProducts('plc', this)" class="filter-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold px-4 py-2 rounded-xl text-xs transition">PLC & HMI</button>
-                    <button onclick="filterProducts('inverters', this)" class="filter-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold px-4 py-2 rounded-xl text-xs transition">إنفرترات</button>
-                    <button onclick="filterProducts('components', this)" class="filter-btn bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold px-4 py-2 rounded-xl text-xs transition">مكونات كنترول</button>
-                </div>
-            </div>
-
-            <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="col-span-full text-center py-12 text-slate-400">
-                    <i class="fa-solid fa-spinner fa-spin text-3xl text-sky-400 mb-3"></i>
-                    <p>جاري تحميل المنتجات من قاعدة البيانات...</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Custom Panel Builder / Quote Request -->
-    <section id="custom-panel" class="py-20 px-4 bg-gradient-to-b from-slate-900/60 to-slate-950 border-y border-slate-800">
-        <div class="max-w-4xl mx-auto glass-card rounded-3xl p-6 sm:p-10 border border-sky-500/30">
-            <div class="text-center mb-8">
-                <span class="px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 text-xs font-bold border border-amber-500/30">خدمة التسعير السريع</span>
-                <h2 class="text-2xl sm:text-3xl font-black text-white mt-3">اطلب تصميم لوحة كنترول أو عرض سعر</h2>
-                <p class="text-slate-400 text-sm mt-1">حدد المواصفات المطلوبة وسيتم إرسال طلبك مباشرة للوحة تحكم م. هاني للرد عليك في أسرع وقت</p>
-            </div>
-
-            <form id="quote-form" class="grid sm:grid-cols-2 gap-5">
-                <div>
-                    <label class="block text-xs font-bold text-slate-300 mb-2">الاسم بالكامل / اسم المصنع *</label>
-                    <input type="text" id="q-name" required placeholder="مثال: م. أحمد - مصنع النور" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:border-sky-500 outline-none">
+<!-- Navbar -->
+<nav class="fixed w-full z-50 glass-card border-b border-sky-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            <a href="#home" class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center text-white text-xl font-black shadow-lg shadow-sky-500/30">
+                    <i class="fa-solid fa-bolt"></i>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-300 mb-2">رقم الهاتف / واتساب *</label>
-                    <input type="tel" id="q-phone" required placeholder="010xxxxxxxx" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:border-sky-500 outline-none">
+                    <h1 class="text-xl font-black tracking-wide leading-none">SMART CONTROL</h1>
+                    <span class="text-xs text-sky-400 font-bold">سمارت كنترول • م. هاني</span>
                 </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-300 mb-2">نوع اللوحة أو الخدمة المطلوبة</label>
-                    <select id="q-type" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:border-sky-500 outline-none">
-                        <option value="لوحة ATS (نقل أوتوماتيكي)">لوحة ATS (نقل أوتوماتيكي)</option>
-                        <option value="لوحة MCC / تشغيل مواتير وطلمبات">لوحة MCC / تشغيل مواتير وطلمبات</option>
-                        <option value="لوحة تحسين معامل القدرة (Power Factor)">لوحة تحسين معامل القدرة (Power Factor)</option>
-                        <option value="برمجة PLC & HMI / أتمتة خط إنتاج">برمجة PLC & HMI / أتمتة خط إنتاج</option>
-                        <option value="توريد مكونات كنترول وإنفرترات">توريد مكونات كنترول وإنفرترات</option>
-                        <option value="صيانة واكتشاف أعطال">صيانة واكتشاف أعطال</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-300 mb-2">الماركة المفضلة للمكونات</label>
-                    <select id="q-brand" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:border-sky-500 outline-none">
-                        <option value="Schneider Electric">Schneider Electric</option>
-                        <option value="Siemens">Siemens</option>
-                        <option value="LS Electric">LS Electric</option>
-                        <option value="ABB">ABB</option>
-                        <option value="Chint / حسب ترشيح المهندس">Chint / حسب ترشيح المهندس</option>
-                    </select>
-                </div>
-                <div class="sm:col-span-2">
-                    <label class="block text-xs font-bold text-slate-300 mb-2">تفاصيل الأحمال والقدرات (بالكيلووات أو الأمبير) والملاحظات *</label>
-                    <textarea id="q-details" rows="3" required placeholder="اكتب تفاصيل اللوحة، عدد المواتير، القدرات، أو أي ملاحظات هندسية..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:border-sky-500 outline-none"></textarea>
-                </div>
-                <div class="sm:col-span-2 flex flex-col sm:flex-row gap-3">
-                    <button type="submit" id="q-submit" class="flex-1 bg-sky-500 hover:bg-sky-400 text-slate-950 font-black py-3.5 rounded-xl transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-paper-plane"></i>
-                        إرسال الطلب للإدارة
-                    </button>
-                    <button type="button" onclick="sendQuoteWhatsApp()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3.5 rounded-xl transition flex items-center justify-center gap-2">
-                        <i class="fa-brands fa-whatsapp text-lg"></i>
-                        إرسال عبر واتساب فوراً
-                    </button>
-                </div>
-            </form>
-            <div id="quote-msg" class="hidden mt-4 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm font-bold text-center"></div>
-        </div>
-    </section>
-
-    <!-- Projects Portfolio -->
-    <section id="projects" class="py-20 px-4">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-sky-400 font-bold text-sm">أعمالنا على أرض الواقع</span>
-                <h2 class="text-3xl sm:text-4xl font-black text-white mt-1">مشاريع تم تنفيذها بواسطة Smart Control</h2>
+            </a>
+            <div class="hidden md:flex items-center gap-7 text-sm font-bold text-slate-300">
+                <a href="#home" class="hover:text-sky-400">الرئيسية</a>
+                <a href="#services" class="hover:text-sky-400">الخدمات</a>
+                <a href="#products" class="hover:text-sky-400">المنتجات</a>
+                <a href="#custom-panel" class="hover:text-sky-400">صمم لوحتك</a>
+                <a href="#projects" class="hover:text-sky-400">سابقة الأعمال</a>
             </div>
-
-            <div id="projects-grid" class="grid md:grid-cols-3 gap-6"></div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-slate-950 border-t border-slate-800 py-12 px-4">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-            <div>
-                <h3 class="text-xl font-black text-white">SMART CONTROL | سمارت كنترول</h3>
-                <p class="text-slate-400 text-sm mt-1">بإدارة المهندس هاني — للوحات التحكم الآلي والكهرباء الصناعية وبرمجة PLC</p>
-                <p id="footer-address" class="text-slate-500 text-xs mt-1"></p>
-            </div>
-            <div class="flex items-center gap-4 text-sm font-bold">
-                <a id="footer-phone" href="tel:01023564430" class="text-sky-400 hover:underline flex items-center gap-2" dir="ltr">
-                    <i class="fa-solid fa-phone"></i> 01023564430
+            <div class="flex items-center gap-2">
+                <a id="nav-whatsapp" href="https://wa.me/201023564430" target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i><span class="hidden sm:inline">تواصل واتساب</span>
                 </a>
-                <span class="text-slate-700">|</span>
-                <a href="admin.html" class="text-slate-400 hover:text-white">دخول الإدارة</a>
+                <button id="mobile-menu-btn" class="md:hidden w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center"><i class="fa-solid fa-bars"></i></button>
             </div>
         </div>
-    </footer>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden pb-4 flex flex-col gap-3 text-sm font-bold text-slate-200">
+            <a href="#home">الرئيسية</a><a href="#services">الخدمات</a><a href="#products">المنتجات</a><a href="#custom-panel">صمم لوحتك</a><a href="#projects">سابقة الأعمال</a>
+        </div>
+    </div>
+</nav>
 
-    <!-- Floating WhatsApp -->
-    <a id="float-wa" href="https://wa.me/201023564430" target="_blank" class="fixed bottom-6 left-6 z-50 w-14 h-14 bg-emerald-500 hover:bg-emerald-400 text-white rounded-full flex items-center justify-center text-3xl shadow-2xl shadow-emerald-500/40 transition transform hover:scale-110">
-        <i class="fa-brands fa-whatsapp"></i>
-    </a>
-
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, getDocs, addDoc, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyADMpOAwED6CRyU3ajTZPGJT6tLoMKY",
-            authDomain: "smart-control-737fd.firebaseapp.com",
-            projectId: "smart-control-737fd",
-            storageBucket: "smart-control-737fd.firebasestorage.app",
-            messagingSenderId: "33922009734",
-            appId: "1:33922009734:web:f009fff1f7b0014b006c07",
-            measurementId: "G-PZNQFY3J25"
-        };
-
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-
-        let companyPhone = "01023564430";
-        let allProducts = [];
-
-        const defaultProducts = [
-            { name: "لوحة ATS 250 أمبير أوتوماتيك", category: "panels", brand: "Schneider Electric", price: "تواصل للسعر", specs: "تحويل أوتوماتيك بين الكهرباء والمولد مع حماية كاملة ضد سقوط الفازات.", image: "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=800&q=80" },
-            { name: "وحدة PLC Siemens S7-1200", category: "plc", brand: "Siemens", price: "متوفر بالطلب", specs: "CPU 1214C AC/DC/Rly مع إمكانية التوسعة وبرمجة خطوط الإنتاج.", image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" },
-            { name: "إنفرتر LS iG5A - 7.5 KW", category: "inverters", brand: "LS Electric", price: "متوفر", specs: "تحكم في سرعة المواتير 3 فاز مع حماية من زيادة الحمل.", image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80" }
-        ];
-
-        const defaultProjects = [
-            { title: "تجميع لوحة تحكم خط تعبئة وتغليف", client: "مصنع بالمنطقة الصناعية", desc: "تصميم وتنفيذ لوحة PLC + HMI للتحكم الكامل في سرعات السيور وحساسات التعبئة.", image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" },
-            { title: "لوحة تحسين معامل القدرة 300 KVAR", client: "مصنع بلاستيك", desc: "تنفيذ لوحة مكثفات 12 مرحلة مزودة بريليه ذكي لتقليل غرامات الطاقة.", image: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80" },
-            { title: "لوحة تشغيل محطة طلمبات مياه", client: "مشروع زراعي", desc: "لوحة Soft Starter لتشغيل 4 طلمبات بالتبادل مع حماية ضد الجفاف وارتفاع الأمبير.", image: "https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=800&q=80" }
-        ];
-
-        async function loadSettings() {
-            try {
-                const snap = await getDoc(doc(db, "settings", "general"));
-                if (snap.exists()) {
-                    const data = snap.data();
-                    if (data.phone) {
-                        companyPhone = data.phone;
-                        const waNum = companyPhone.startsWith("0") ? "2" + companyPhone : companyPhone;
-                        document.getElementById("hero-phone").textContent = companyPhone;
-                        document.getElementById("hero-call").href = `tel:${companyPhone}`;
-                        document.getElementById("footer-phone").innerHTML = `<i class="fa-solid fa-phone"></i> ${companyPhone}`;
-                        document.getElementById("footer-phone").href = `tel:${companyPhone}`;
-                        document.getElementById("nav-whatsapp").href = `https://wa.me/${waNum}`;
-                        document.getElementById("float-wa").href = `https://wa.me/${waNum}`;
-                    }
-                    if (data.address) {
-                        document.getElementById("footer-address").textContent = data.address;
-                    }
-                }
-            } catch (e) {}
-        }
-
-        async function loadProducts() {
-            try {
-                const snap = await getDocs(collection(db, "products"));
-                allProducts = [];
-                snap.forEach(d => allProducts.push({ id: d.id, ...d.data() }));
-                if (allProducts.length === 0) allProducts = defaultProducts;
-            } catch (e) {
-                allProducts = defaultProducts;
-            }
-            renderProducts(allProducts);
-        }
-
-        function renderProducts(list) {
-            const grid = document.getElementById("products-grid");
-            const waNum = companyPhone.startsWith("0") ? "2" + companyPhone : companyPhone;
-            grid.innerHTML = list.map(p => `
-                <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between hover:border-sky-500/50 transition group">
-                    <div>
-                        <div class="h-48 overflow-hidden relative bg-slate-900">
-                            <img src="${p.image || 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=800&q=80'}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                            <span class="absolute top-3 right-3 bg-slate-950/80 backdrop-blur text-sky-400 text-xs font-bold px-3 py-1 rounded-lg border border-sky-500/30">${p.brand || 'Smart Control'}</span>
-                        </div>
-                        <div class="p-5">
-                            <h3 class="text-lg font-bold text-white">${p.name}</h3>
-                            <p class="text-slate-400 text-xs mt-2 leading-relaxed">${p.specs || ''}</p>
-                        </div>
-                    </div>
-                    <div class="px-5 pb-5 pt-3 border-t border-slate-800/80 flex items-center justify-between">
-                        <span class="text-amber-400 font-black text-sm">${p.price || 'تواصل للسعر'}</span>
-                        <a href="https://wa.me/${waNum}?text=${encodeURIComponent('السلام عليكم م. هاني، أستفسر عن: ' + p.name)}" target="_blank" class="bg-sky-500/15 hover:bg-sky-500 text-sky-400 hover:text-slate-950 font-bold px-3.5 py-2 rounded-xl text-xs transition flex items-center gap-1.5">
-                            <i class="fa-brands fa-whatsapp"></i> اطلب الآن
-                        </a>
-                    </div>
+<!-- Hero -->
+<section id="home" class="pt-32 pb-20 px-4">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+        <div class="space-y-6">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs font-bold">
+                <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span> بإدارة المهندس هاني • حلول الكهرباء الصناعية والأتمتة
+            </div>
+            <h2 class="text-4xl sm:text-5xl lg:text-[56px] font-black leading-[1.2]">نبتكر وننفذ <span class="text-transparent bg-clip-text bg-gradient-to-l from-sky-400 to-amber-400">لوحات الكنترول</span> وأنظمة الـ PLC بأعلى معايير الأمان</h2>
+            <p class="text-slate-400 text-lg leading-relaxed">شركة <strong class="text-white">سمارت كنترول</strong> متخصصة في تصميم وتجميع لوحات التحكم الآلي (ATS, MCC, Power Factor)، برمجة PLC & SCADA، وتوريد مكونات الكنترول الأصلية للمصانع وخطوط الإنتاج.</p>
+            <div class="flex flex-wrap gap-4">
+                <a href="#custom-panel" class="glow-btn bg-sky-500 hover:bg-sky-400 text-slate-950 font-black px-7 py-4 rounded-xl flex items-center gap-2"><i class="fa-solid fa-sliders"></i> اطلب لوحة بمواصفات خاصة</a>
+                <a href="#products" class="bg-slate-800/80 hover:bg-slate-800 border border-slate-700 px-7 py-4 rounded-xl font-bold flex items-center gap-2"><i class="fa-solid fa-boxes-stacked text-sky-400"></i> تصفح الكتالوج</a>
+            </div>
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800">
+                <div><div class="text-2xl sm:text-3xl font-black text-sky-400">+250</div><div class="text-xs text-slate-400 font-semibold">لوحة كنترول منفذة</div></div>
+                <div><div class="text-2xl sm:text-3xl font-black text-amber-400">+65</div><div class="text-xs text-slate-400 font-semibold">مصنع وخط إنتاج</div></div>
+                <div><div class="text-2xl sm:text-3xl font-black text-emerald-400">24/7</div><div class="text-xs text-slate-400 font-semibold">دعم فني وصيانة</div></div>
+            </div>
+        </div>
+        <div class="relative">
+            <div class="absolute -inset-1 bg-gradient-to-r from-sky-500 to-amber-500 rounded-3xl blur opacity-20"></div>
+            <div class="relative glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                    <div class="flex gap-2"><span class="w-3 h-3 rounded-full bg-red-500"></span><span class="w-3 h-3 rounded-full bg-amber-500"></span><span class="w-3 h-3 rounded-full bg-emerald-500"></span></div>
+                    <span class="text-[11px] font-mono text-sky-400">PLC_SYSTEM_STATUS: ONLINE</span>
                 </div>
-            `).join("");
-        }
-
-        window.filterProducts = (cat, btnEl) => {
-            document.querySelectorAll(".filter-btn").forEach(b => {
-                b.classList.remove("bg-sky-500", "text-slate-950");
-                b.classList.add("bg-slate-800", "text-slate-300");
-            });
-            if (btnEl) {
-                btnEl.classList.remove("bg-slate-800", "text-slate-300");
-                btnEl.classList.add("bg-sky-500", "text-slate-950");
-            }
-            if (cat === "all") renderProducts(allProducts);
-            else renderProducts(allProducts.filter(p => p.category === cat));
-        };
-
-        async function loadProjects() {
-            let list = [];
-            try {
-                const snap = await getDocs(collection(db, "projects"));
-                snap.forEach(d => list.push(d.data()));
-                if (list.length === 0) list = defaultProjects;
-            } catch (e) { list = defaultProjects; }
-
-            document.getElementById("projects-grid").innerHTML = list.map(pr => `
-                <div class="glass-card rounded-2xl overflow-hidden border border-slate-800">
-                    <img src="${pr.image}" alt="${pr.title}" class="w-full h-48 object-cover">
-                    <div class="p-5">
-                        <span class="text-xs text-amber-400 font-bold"><i class="fa-solid fa-industry ml-1"></i> ${pr.client}</span>
-                        <h3 class="text-lg font-bold text-white mt-1">${pr.title}</h3>
-                        <p class="text-slate-400 text-xs mt-2 leading-relaxed">${pr.desc}</p>
-                    </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-slate-900/90 p-4 rounded-2xl border border-slate-800"><i class="fa-solid fa-microchip text-2xl text-sky-400 mb-2 block"></i><h3 class="font-bold text-sm">برمجة PLC & HMI</h3><p class="text-xs text-slate-400 mt-1">Siemens, Delta, Mitsubishi, LS</p></div>
+                    <div class="bg-slate-900/90 p-4 rounded-2xl border border-slate-800"><i class="fa-solid fa-server text-2xl text-amber-400 mb-2 block"></i><h3 class="font-bold text-sm">لوحات ATS & MCC</h3><p class="text-xs text-slate-400 mt-1">تجميع احترافي ببارات نحاس</p></div>
+                    <div class="bg-slate-900/90 p-4 rounded-2xl border border-slate-800"><i class="fa-solid fa-gauge-high text-2xl text-emerald-400 mb-2 block"></i><h3 class="font-bold text-sm">تحسين معامل القدرة</h3><p class="text-xs text-slate-400 mt-1">توفير فاتورة الكهرباء</p></div>
+                    <div class="bg-slate-900/90 p-4 rounded-2xl border border-slate-800"><i class="fa-solid fa-screwdriver-wrench text-2xl text-purple-400 mb-2 block"></i><h3 class="font-bold text-sm">إنفرترات وحساسات</h3><p class="text-xs text-slate-400 mt-1">VFDs & Servo Motors</p></div>
                 </div>
-            `).join("");
+                <div class="bg-sky-500/10 border border-sky-500/20 rounded-2xl p-4 flex items-center justify-between">
+                    <div><div class="text-xs text-sky-400 font-bold">استشارة هندسية مباشرة</div><div class="text-sm font-bold mt-0.5">م. هاني — <span id="hero-phone" dir="ltr">01023564430</span></div></div>
+                    <a id="hero-call" href="tel:01023564430" class="bg-sky-500 text-slate-950 font-black px-4 py-2 rounded-xl text-xs">اتصل الآن</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="py-20 px-4 bg-slate-900/40 border-y border-slate-800/80">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14"><span class="text-sky-400 font-bold text-sm">ماذا نقدم؟</span><h2 class="text-3xl sm:text-4xl font-black mt-2">خدمات هندسية متكاملة للمصانع</h2></div>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="glass-card p-6 rounded-2xl hover:border-sky-500/50 transition"><div class="w-12 h-12 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center text-2xl mb-4"><i class="fa-solid fa-diagram-project"></i></div><h3 class="text-xl font-bold mb-2">تصميم وتجميع لوحات الكنترول</h3><p class="text-slate-400 text-sm leading-relaxed">لوحات MDB و ATS وطلمبات وخطوط إنتاج بمخططات هندسية معتمدة.</p></div>
+            <div class="glass-card p-6 rounded-2xl hover:border-amber-500/50 transition"><div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-2xl mb-4"><i class="fa-solid fa-laptop-code"></i></div><h3 class="text-xl font-bold mb-2">برمجة PLC & HMI</h3><p class="text-slate-400 text-sm leading-relaxed">برمجة PLC وتصميم HMI وربط SCADA للمراقبة عن بُعد.</p></div>
+            <div class="glass-card p-6 rounded-2xl hover:border-emerald-500/50 transition"><div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-2xl mb-4"><i class="fa-solid fa-bolt-lightning"></i></div><h3 class="text-xl font-bold mb-2">توريد مكونات أصلية</h3><p class="text-slate-400 text-sm leading-relaxed">قواطع، كونتاكتورات، إنفرترات، حساسات بضمان وأسعار تنافسية.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Products -->
+<section id="products" class="py-20 px-4">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div><span class="text-amber-400 font-bold text-sm">المتجر والكتالوج</span><h2 class="text-3xl sm:text-4xl font-black mt-1">لوحات الكنترول ومكونات الأتمتة</h2></div>
+            <div class="flex flex-wrap gap-2" id="category-filters">
+                <button onclick="filterProducts('all', this)" class="filter-btn bg-sky-500 text-slate-950 font-bold px-4 py-2 rounded-xl text-xs">الكل</button>
+                <button onclick="filterProducts('panels', this)" class="filter-btn bg-slate-800 text-slate-300 font-bold px-4 py-2 rounded-xl text-xs">لوحات كنترول</button>
+                <button onclick="filterProducts('plc', this)" class="filter-btn bg-slate-800 text-slate-300 font-bold px-4 py-2 rounded-xl text-xs">PLC & HMI</button>
+                <button onclick="filterProducts('inverters', this)" class="filter-btn bg-slate-800 text-slate-300 font-bold px-4 py-2 rounded-xl text-xs">إنفرترات</button>
+                <button onclick="filterProducts('components', this)" class="filter-btn bg-slate-800 text-slate-300 font-bold px-4 py-2 rounded-xl text-xs">مكونات كنترول</button>
+            </div>
+        </div>
+        <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+</section>
+
+<!-- Quote -->
+<section id="custom-panel" class="py-20 px-4 bg-gradient-to-b from-slate-900/60 to-slate-950 border-y border-slate-800">
+    <div class="max-w-4xl mx-auto glass-card rounded-3xl p-6 sm:p-10 border border-sky-500/30">
+        <div class="text-center mb-8"><span class="px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 text-xs font-bold border border-amber-500/30">خدمة التسعير السريع</span><h2 class="text-2xl sm:text-3xl font-black mt-3">اطلب تصميم لوحة كنترول أو عرض سعر</h2><p class="text-slate-400 text-sm mt-1">سيتم إرسال طلبك مباشرة لم. هاني للرد عليك في أسرع وقت</p></div>
+        <form id="quote-form" class="grid sm:grid-cols-2 gap-5">
+            <div><label class="block text-xs font-bold mb-2">الاسم / اسم المصنع *</label><input type="text" id="q-name" required placeholder="مثال: م. أحمد - مصنع النور" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:border-sky-500 outline-none"></div>
+            <div><label class="block text-xs font-bold mb-2">رقم الهاتف / واتساب *</label><input type="tel" id="q-phone" required pattern="01[0-9]{9}" placeholder="010xxxxxxxx" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:border-sky-500 outline-none"></div>
+            <div><label class="block text-xs font-bold mb-2">نوع اللوحة</label><select id="q-type" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm"><option>لوحة ATS</option><option>لوحة MCC / طلمبات</option><option>لوحة تحسين معامل القدرة</option><option>برمجة PLC & HMI</option><option>توريد مكونات</option><option>صيانة وأعطال</option></select></div>
+            <div><label class="block text-xs font-bold mb-2">الماركة المفضلة</label><select id="q-brand" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm"><option>Schneider Electric</option><option>Siemens</option><option>LS Electric</option><option>ABB</option><option>حسب ترشيح المهندس</option></select></div>
+            <div class="sm:col-span-2"><label class="block text-xs font-bold mb-2">تفاصيل الأحمال *</label><textarea id="q-details" rows="3" required placeholder="عدد المواتير، القدرات، أي ملاحظات..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:border-sky-500 outline-none"></textarea></div>
+            <div class="sm:col-span-2 flex flex-col sm:flex-row gap-3">
+                <button type="submit" id="q-submit" class="flex-1 bg-sky-500 hover:bg-sky-400 text-slate-950 font-black py-3.5 rounded-xl flex items-center justify-center gap-2"><i class="fa-solid fa-paper-plane"></i> إرسال الطلب</button>
+                <button type="button" onclick="sendQuoteWhatsApp()" class="bg-emerald-600 hover:bg-emerald-500 font-bold px-6 py-3.5 rounded-xl flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp text-lg"></i> إرسال واتساب</button>
+            </div>
+        </form>
+        <div id="quote-msg" class="hidden mt-4 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm font-bold text-center"></div>
+    </div>
+</section>
+
+<!-- Projects -->
+<section id="projects" class="py-20 px-4">
+    <div class="max-w-7xl mx-auto"><div class="text-center max-w-2xl mx-auto mb-12"><span class="text-sky-400 font-bold text-sm">أعمالنا على أرض الواقع</span><h2 class="text-3xl sm:text-4xl font-black mt-1">مشاريع تم تنفيذها</h2></div><div id="projects-grid" class="grid md:grid-cols-3 gap-6"></div></div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-slate-950 border-t border-slate-800 py-12 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-right">
+        <div><h3 class="text-xl font-black">SMART CONTROL | سمارت كنترول</h3><p class="text-slate-400 text-sm mt-1">بإدارة م. هاني — لوحات تحكم وبرمجة PLC</p><p id="footer-address" class="text-slate-500 text-xs mt-1"></p></div>
+        <div class="flex items-center gap-4 text-sm font-bold"><a id="footer-phone" href="tel:01023564430" class="text-sky-400 flex items-center gap-2" dir="ltr"><i class="fa-solid fa-phone"></i> 01023564430</a></div>
+    </div>
+</footer>
+
+<a id="float-wa" href="https://wa.me/201023564430" target="_blank" class="fixed bottom-6 left-6 z-50 w-14 h-14 bg-emerald-500 hover:bg-emerald-400 text-white rounded-full flex items-center justify-center text-3xl shadow-2xl shadow-emerald-500/40 hover:scale-110 transition"><i class="fa-brands fa-whatsapp"></i></a>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getFirestore, collection, getDocs, addDoc, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyADMpOAwED6CRyU3ajTZPGJT6tLoMKY",
+    authDomain: "smart-control-737fd.firebaseapp.com",
+    projectId: "smart-control-737fd",
+    storageBucket: "smart-control-737fd.firebasestorage.app",
+    messagingSenderId: "33922009734",
+    appId: "1:33922009734:web:f009fff1f7b0014b006c07"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// ✅ رقم واحد موحد
+let companyPhone = "01023564430";
+const toWhatsApp = (p) => {
+    let clean = p.replace(/\D/g, '');
+    if (clean.startsWith('0')) clean = '20' + clean.slice(1);
+    if (!clean.startsWith('20')) clean = '20' + clean;
+    return clean;
+};
+
+let allProducts = [];
+const defaultProducts = [
+    { name: "لوحة ATS 250 أمبير أوتوماتيك", category: "panels", brand: "Schneider", price: "تواصل للسعر", specs: "تحويل أوتوماتيك بين الكهرباء والمولد مع حماية كاملة.", image: "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=800&q=80" },
+    { name: "وحدة PLC Siemens S7-1200", category: "plc", brand: "Siemens", price: "متوفر بالطلب", specs: "CPU 1214C مع إمكانية التوسعة وبرمجة خطوط الإنتاج.", image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" },
+    { name: "إنفرتر LS iG5A - 7.5 KW", category: "inverters", brand: "LS Electric", price: "متوفر", specs: "تحكم في سرعة المواتير 3 فاز مع حماية من زيادة الحمل.", image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80" }
+];
+const defaultProjects = [
+    { title: "لوحة تحكم خط تعبئة وتغليف", client: "مصنع بالمنطقة الصناعية", desc: "لوحة PLC + HMI للتحكم في سرعات السيور.", image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" },
+    { title: "لوحة تحسين معامل القدرة 300 KVAR", client: "مصنع بلاستيك", desc: "لوحة مكثفات 12 مرحلة بريليه ذكي.", image: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80" },
+    { title: "لوحة تشغيل محطة طلمبات مياه", client: "مشروع زراعي", desc: "Soft Starter لـ 4 طلمبات بالتبادل.", image: "https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=800&q=80" }
+];
+
+// Mobile menu
+document.getElementById('mobile-menu-btn').addEventListener('click', () => document.getElementById('mobile-menu').classList.toggle('hidden'));
+document.querySelectorAll('#mobile-menu a').forEach(a => a.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden')));
+
+function applyPhone(phone) {
+    companyPhone = phone;
+    const wa = toWhatsApp(phone);
+    document.getElementById("hero-phone").textContent = phone;
+    document.getElementById("hero-call").href = `tel:${phone}`;
+    document.getElementById("footer-phone").innerHTML = `<i class="fa-solid fa-phone"></i> ${phone}`;
+    document.getElementById("footer-phone").href = `tel:${phone}`;
+    document.getElementById("nav-whatsapp").href = `https://wa.me/${wa}`;
+    document.getElementById("float-wa").href = `https://wa.me/${wa}`;
+}
+
+async function loadSettings() {
+    try {
+        const snap = await getDoc(doc(db, "settings", "general"));
+        if (snap.exists()) {
+            const d = snap.data();
+            if (d.phone) applyPhone(d.phone);
+            if (d.address) document.getElementById("footer-address").textContent = d.address;
         }
+    } catch(e) {}
+}
 
-        document.getElementById("quote-form").addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const btn = document.getElementById("q-submit");
-            btn.disabled = true;
-            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري الإرسال...`;
+async function loadProducts() {
+    const grid = document.getElementById("products-grid");
+    grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400"><i class="fa-solid fa-spinner fa-spin text-3xl text-sky-400"></i><p class="mt-3">جاري تحميل المنتجات...</p></div>`;
+    try {
+        const snap = await getDocs(collection(db, "products"));
+        snap.forEach(d => allProducts.push({ id: d.id, ...d.data() }));
+        if (!allProducts.length) allProducts = defaultProducts;
+    } catch(e) { allProducts = defaultProducts; }
+    renderProducts(allProducts);
+}
 
-            try {
-                await addDoc(collection(db, "quotes"), {
-                    name: document.getElementById("q-name").value,
-                    phone: document.getElementById("q-phone").value,
-                    type: document.getElementById("q-type").value,
-                    brand: document.getElementById("q-brand").value,
-                    details: document.getElementById("q-details").value,
-                    status: "جديد",
-                    createdAt: new Date().toLocaleString("ar-EG")
-                });
-                const msg = document.getElementById("quote-msg");
-                msg.textContent = "✅ تم استلام طلبك بنجاح! سيتواصل معك م. هاني في أقرب وقت.";
-                msg.classList.remove("hidden");
-                e.target.reset();
-            } catch (err) {
-                alert("تأكد من تفعيل Firestore Database في وضع Test Mode: " + err.message);
-            }
-            btn.disabled = false;
-            btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> إرسال الطلب للإدارة`;
-        });
+function renderProducts(list) {
+    const grid = document.getElementById("products-grid");
+    if (!list.length) { grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400">لا توجد منتجات في هذا القسم حالياً</div>`; return; }
+    const wa = toWhatsApp(companyPhone);
+    grid.innerHTML = list.map(p => `
+        <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between hover:border-sky-500/50 transition group">
+            <div>
+                <div class="h-48 overflow-hidden relative bg-slate-900">
+                    <img loading="lazy" src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <span class="absolute top-3 right-3 bg-slate-950/80 text-sky-400 text-xs font-bold px-3 py-1 rounded-lg border border-sky-500/30">${p.brand || 'Smart Control'}</span>
+                </div>
+                <div class="p-5"><h3 class="text-lg font-bold">${p.name}</h3><p class="text-slate-400 text-xs mt-2 leading-relaxed">${p.specs || ''}</p></div>
+            </div>
+            <div class="px-5 pb-5 pt-3 border-t border-slate-800/80 flex items-center justify-between">
+                <span class="text-amber-400 font-black text-sm">${p.price || 'تواصل للسعر'}</span>
+                <a href="https://wa.me/${wa}?text=${encodeURIComponent('السلام عليكم م. هاني، أستفسر عن: ' + p.name)}" target="_blank" class="bg-sky-500/15 hover:bg-sky-500 text-sky-400 hover:text-slate-950 font-bold px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5"><i class="fa-brands fa-whatsapp"></i> اطلب الآن</a>
+            </div>
+        </article>`).join("");
+}
 
-        window.sendQuoteWhatsApp = () => {
-            const name = document.getElementById("q-name").value || "عميل";
-            const type = document.getElementById("q-type").value;
-            const brand = document.getElementById("q-brand").value;
-            const details = document.getElementById("q-details").value;
-            const waNum = companyPhone.startsWith("0") ? "2" + companyPhone : companyPhone;
-            const text = `السلام عليكم م. هاني (Smart Control)%0Aالاسم: ${name}%0Aالمطلوب: ${type}%0Aالماركة المفضلة: ${brand}%0Aالتفاصيل: ${details}`;
-            window.open(`https://wa.me/${waNum}?text=${text}`, "_blank");
-        };
+window.filterProducts = (cat, btn) => {
+    document.querySelectorAll(".filter-btn").forEach(b => { b.classList.remove("bg-sky-500","text-slate-950"); b.classList.add("bg-slate-800","text-slate-300"); });
+    if (btn) { btn.classList.remove("bg-slate-800","text-slate-300"); btn.classList.add("bg-sky-500","text-slate-950"); }
+    renderProducts(cat === "all" ? allProducts : allProducts.filter(p => p.category === cat));
+};
 
-        loadSettings();
-        loadProducts();
-        loadProjects();
-    </script>
+async function loadProjects() {
+    let list = [];
+    try { const snap = await getDocs(collection(db, "projects")); snap.forEach(d => list.push(d.data())); if (!list.length) list = defaultProjects; } catch(e) { list = defaultProjects; }
+    document.getElementById("projects-grid").innerHTML = list.map(pr => `
+        <div class="glass-card rounded-2xl overflow-hidden"><img loading="lazy" src="${pr.image}" alt="${pr.title}" class="w-full h-48 object-cover"><div class="p-5"><span class="text-xs text-amber-400 font-bold">${pr.client}</span><h3 class="text-lg font-bold mt-1">${pr.title}</h3><p class="text-slate-400 text-xs mt-2 leading-relaxed">${pr.desc}</p></div></div>`).join("");
+}
+
+document.getElementById("quote-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("q-submit");
+    const msg = document.getElementById("quote-msg");
+    btn.disabled = true; btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري الإرسال...`;
+    try {
+        await addDoc(collection(db, "quotes"), { name: document.getElementById("q-name").value.trim(), phone: document.getElementById("q-phone").value.trim(), type: document.getElementById("q-type").value, brand: document.getElementById("q-brand").value, details: document.getElementById("q-details").value.trim(), status: "جديد", createdAt: new Date().toISOString() });
+        msg.textContent = "✅ تم استلام طلبك بنجاح! سيتواصل معك م. هاني في أقرب وقت."; msg.classList.remove("hidden"); e.target.reset();
+    } catch(err) { msg.textContent = "❌ حصل خطأ، جرب تبعت على واتساب مباشرة."; msg.classList.remove("hidden"); }
+    btn.disabled = false; btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> إرسال الطلب`;
+});
+
+window.sendQuoteWhatsApp = () => {
+    const name = document.getElementById("q-name").value || "عميل";
+    const text = `السلام عليكم م. هاني%0Aالاسم: ${name}%0Aالمطلوب: ${document.getElementById("q-type").value}%0Aالماركة: ${document.getElementById("q-brand").value}%0Aالتفاصيل: ${document.getElementById("q-details").value}`;
+    window.open(`https://wa.me/${toWhatsApp(companyPhone)}?text=${text}`, "_blank");
+};
+
+loadSettings(); loadProducts(); loadProjects();
+</script>
 </body>
 </html>
