@@ -231,6 +231,9 @@ body.admin .admin-view{display:block}
 .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .pcard{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:.3s}
 .pcard:hover{transform:translateY(-4px);box-shadow:0 18px 38px #1a354514;border-color:#9bbcd1}
+.pcard.deep{position:relative;border-color:var(--blue);box-shadow:0 0 0 3px #1769aa2e,0 18px 38px #1769aa1f;animation:deepGlow 1.5s ease-out 2}
+.pcard.deep:after{content:"المنتج المطلوب";position:absolute;top:8px;left:8px;z-index:2;background:var(--blue);color:#fff;font:800 9.5px Cairo,Arial,sans-serif;padding:2px 9px;border-radius:30px;box-shadow:0 2px 8px #0b4e8559}
+@keyframes deepGlow{0%{box-shadow:0 0 0 0 #1769aa66}100%{box-shadow:0 0 0 12px #1769aa00}}
 .pcard .pimg2{aspect-ratio:4/3;background:#f4f7fa;position:relative;overflow:hidden}
 .pcard .pimg2 img{width:100%;height:100%;object-fit:contain;display:block}
 .pcard .tagi{position:absolute;top:8px;right:8px;background:#fff;border:1px solid var(--line);color:#8a6a10;font:700 9.5px Cairo;padding:1px 9px;border-radius:30px}
@@ -1855,6 +1858,55 @@ brand.addEventListener('click',function(){
 });
 brand.addEventListener('keydown',function(e){if(e.key==='Enter'){location.hash='#home';}});
 
+/* ---------- direct product links: #p-<code> ---------- */
+var deepPid=null;
+function dnorm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'');}
+function dtokens(p){
+  var a=((p.brand||'')+' '+(p.name||'')).toLowerCase().match(/[a-z0-9]+/g)||[];
+  return a.slice(0,14);
+}
+function dfind(key){
+  if(!key)return null;
+  var best=null,bestLen=-1;
+  for(var i=0;i<products.length;i++){
+    var p=products[i];
+    if(dnorm(p.id)===key)return p;
+    var tk=dtokens(p),seen={};
+    for(var a=0;a<tk.length;a++){
+      var acc='';
+      for(var b=a;b<tk.length;b++){
+        acc+=tk[b];
+        if(acc.length<2||seen[acc])continue;
+        seen[acc]=1;
+        if(acc===key&&acc.length>bestLen){best=p;bestLen=acc.length;}
+      }
+    }
+  }
+  return best;
+}
+function applyDeepLink(){
+  var m=/^#p-(.+)$/.exec(location.hash||'');
+  if(!m){
+    if(deepPid!==null){deepPid=null;renderShop();}
+    return;
+  }
+  var key=dnorm(decodeURIComponent(m[1])),p=dfind(key);
+  if(!p){
+    if(deepPid!==null){deepPid=null;renderShop();}
+    var sh=$('shop');if(sh)sh.scrollIntoView({behavior:'smooth',block:'start'});
+    return;
+  }
+  var ch=false;
+  if(curCat!=='all'){curCat='all';ch=true;}
+  if($('shopSearch').value){$('shopSearch').value='';ch=true;}
+  if($('onlyAv').checked){$('onlyAv').checked=false;ch=true;}
+  if(ch){renderChips();renderShop();}
+  deepPid=p.id;renderShop();
+  var el=document.querySelector('.pcard[data-pid="'+p.id.replace(/"/g,'\\"')+'"]');
+  if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+window.addEventListener('hashchange',applyDeepLink);
+
 /* ---------- phone + texts from Firestore ---------- */
 function applyPhone(){
   document.querySelectorAll('[data-phone]').forEach(function(el){el.textContent=cfgPhone;});
@@ -1908,7 +1960,7 @@ function renderShop(){
   var list=products.filter(function(p){return (curCat==='all'||p.category===curCat)&&(p.name+' '+(p.brand||'')+' '+(p.specs||'')).toLowerCase().indexOf(q)>-1&&(!av||p.avail!==false);});
   $('shopGrid').innerHTML=list.map(function(p){
     var ok=p.avail!==false,n=qtys[p.id]||1;
-    return '<div class="pcard"><div class="pimg2"><img loading="lazy" src="'+img(p)+'" alt="'+esc(p.name)+'">'+(p.est?'<span class="tagi">سعر تقديري</span>':(p.placeholder?'<span class="tagi">سعر استرشادي</span>':''))+'</div><div class="pbody"><small class="br">'+esc(p.brand||'')+' • '+esc(catName(p.category))+'</small><h3>'+esc(p.name)+'</h3><div class="sp">'+esc(p.specs||'')+'</div><div class="av '+(ok?'in':'out')+'">'+(ok?'● متوفر':'● غير متوفر حالياً')+'</div></div><div class="pfoot"><div class="price">'+fmt(p.price)+'</div><div class="qrow"><div class="qty"><button type="button" data-q="-1" data-id="'+p.id+'">−</button><b id="q-'+p.id+'">'+n+'</b><button type="button" data-q="1" data-id="'+p.id+'">+</button></div><button type="button" class="btn-primary" data-add="'+p.id+'"'+(ok?'':' disabled')+'>أضف للسلة</button></div></div></div>';
+    return '<div class="pcard'+(p.id===deepPid?' deep':'')+'" data-pid="'+esc(p.id)+'"><div class="pimg2"><img loading="lazy" src="'+img(p)+'" alt="'+esc(p.name)+'">'+(p.est?'<span class="tagi">سعر تقديري</span>':(p.placeholder?'<span class="tagi">سعر استرشادي</span>':''))+'</div><div class="pbody"><small class="br">'+esc(p.brand||'')+' • '+esc(catName(p.category))+'</small><h3>'+esc(p.name)+'</h3><div class="sp">'+esc(p.specs||'')+'</div><div class="av '+(ok?'in':'out')+'">'+(ok?'● متوفر':'● غير متوفر حالياً')+'</div></div><div class="pfoot"><div class="price">'+fmt(p.price)+'</div><div class="qrow"><div class="qty"><button type="button" data-q="-1" data-id="'+p.id+'">−</button><b id="q-'+p.id+'">'+n+'</b><button type="button" data-q="1" data-id="'+p.id+'">+</button></div><button type="button" class="btn-primary" data-add="'+p.id+'"'+(ok?'':' disabled')+'>أضف للسلة</button></div></div></div>';
   }).join('')||'<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:40px">لا توجد منتجات مطابقة</p>';
 }
 $('shopGrid').addEventListener('click',function(e){
@@ -2413,6 +2465,7 @@ function loadPublic(){
     if(ws.length)works=ws.map(wFromDoc).sort(byOrd);
     applyPhone();applyTexts();
     renderChips();renderShop();renderCart();renderWorks();
+    applyDeepLink();
     if(signedIn)renderAdmin();
     return true;
   }).catch(function(err){
@@ -2428,6 +2481,7 @@ collectOriginals();
 renderChips();renderShop();renderCart();renderWorks();applyPhone();applyTexts();
 var yEl=$('year');if(yEl)yEl.textContent=new Date().getFullYear();
 checkMode();
+applyDeepLink();
 loadPublic().then(function(){
   if(auth&&auth.refreshToken){
     fbToken().then(function(){signedIn=true;checkMode();}).catch(function(){});
